@@ -1,0 +1,155 @@
+:root {
+  --color-primary: #46645a;
+  --color-primary-container: #8fafa3;
+  --color-surface: #f0fbfe;
+  --color-background: #f0fbfe;
+  --color-soft-beige: #F4F1EA;
+  --color-forest: #2C402E;
+  --color-charcoal: #1E282A;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F4F1EA;
+  color: #131d1f;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dark .glass-panel {
+  background: rgba(19, 29, 31, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Organic Ambient Shadows */
+.organic-shadow {
+  box-shadow: 0 20px 40px -10px rgba(30, 40, 42, 0.05), 0 1px 3px rgba(30, 40, 42, 0.03);
+}
+
+.organic-shadow-lg {
+  box-shadow: 0 25px 50px -12px rgba(30, 40, 42, 0.1);
+}
+
+/* Depth Hover Cards */
+.depth-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.depth-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -12px rgba(30, 40, 42, 0.12);
+}
+
+/* Subtle Grid Pattern */
+.bg-pattern {
+  background-image: radial-gradient(rgba(70, 100, 90, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Range Slider */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #46645a;
+  cursor: pointer;
+  margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(30, 40, 42, 0.25);
+  transition: transform 0.15s ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: #c1c8c4;
+  border-radius: 3px;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+/* Hide Scrollbar helper */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ebf6f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8fafa3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #46645a;
+}
