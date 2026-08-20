@@ -388,3 +388,126 @@ export function subscribeToConsultations(onUpdate, onError) {
     }
   );
 }
+
+export async function updateConsultation(id, data) {
+  const docRef = doc(db, 'consultations', id);
+  await updateDoc(docRef, { ...data, updatedAt: serverTimestamp() });
+}
+
+export async function deleteConsultation(id) {
+  await deleteDoc(doc(db, 'consultations', id));
+}
+
+/* -------------------------------------------------------
+   RSVPs Subscription
+------------------------------------------------------- */
+export function subscribeToRsvps(onUpdate, onError) {
+  const col = collection(db, 'rsvps');
+  const q = query(col, orderBy('createdAt', 'desc'));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      onUpdate(items);
+    },
+    (err) => { if (onError) onError(err); }
+  );
+}
+
+export async function deleteRsvp(id) {
+  await deleteDoc(doc(db, 'rsvps', id));
+}
+
+/* -------------------------------------------------------
+   Events CRUD (admin full control)
+------------------------------------------------------- */
+export async function addEvent(eventData) {
+  const col = collection(db, 'events');
+  const docRef = await addDoc(col, { ...eventData, createdAt: serverTimestamp() });
+  return docRef.id;
+}
+
+export async function updateEvent(id, data) {
+  const docRef = doc(db, 'events', id);
+  await updateDoc(docRef, { ...data, updatedAt: serverTimestamp() });
+}
+
+export async function deleteEvent(id) {
+  await deleteDoc(doc(db, 'events', id));
+}
+
+/* -------------------------------------------------------
+   Stories CRUD (admin full control)
+------------------------------------------------------- */
+export async function updateStory(id, data) {
+  const docRef = doc(db, 'stories', id);
+  await updateDoc(docRef, { ...data, updatedAt: serverTimestamp() });
+}
+
+export async function deleteStory(id) {
+  await deleteDoc(doc(db, 'stories', id));
+}
+
+/* -------------------------------------------------------
+   Team Members CRUD
+------------------------------------------------------- */
+const DEFAULT_TEAM = [
+  {
+    name: 'Marcus Vance',
+    role: 'Principal Architect',
+    email: 'marcus@desynio.com',
+    specialty: 'Structural Biophilic Design',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCONSyPYN33gb77r1jOkRYDDMDojkLjRduV8XatG60EuyL4U0-vy3tgCMURjbo8ClM6lwVBeOgTyWehd_pQM8BLWrY_AdkDfTd_vD04tW3zNDLx5v4byRVOAaPpts3T4BqLZJwQdzLHtscO9qE-WsErPm2xDAv6mDUgqRr64C1y5Fs0Bjpsv56JBNtqP2DC8N8Zb2Ehm4dDt2kUeML3J8gitIhZK8ythBPqYbBfG9ZLzFlvjtZG_eDd',
+    status: 'Active',
+  },
+  {
+    name: 'Elena Rodriguez',
+    role: 'Interior Stylist',
+    email: 'elena@desynio.com',
+    specialty: 'Sensory Space Curation',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDdMtZp81U6W1kZdIJNO2Y3ra-nrCT-k9kY_AYxqHghmhlwy4uiIH9nxbiWHPgqnnfXC7oHQV1b4oXWsdd25MDRyxWO8gSwgdACwBa0Rk650gVpGUTGsrvNbi3zk2YIAcxxv4Oka9Reag0z9_dYK2j8_bhQzmlQK4S_evsHZ1QCGx-XSrT8cMqQA_YGzkJRfnU8uuRe-aks0mnChBHnHRtvWrEyxl-n9fOZnEqdvR_b4ecb_tt_y5Z9',
+    status: 'Active',
+  },
+  {
+    name: 'Aisha Rahman',
+    role: 'Site Ecologist',
+    email: 'aisha@desynio.com',
+    specialty: 'Environmental Feasibility',
+    avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCONSyPYN33gb77r1jOkRYDDMDojkLjRduV8XatG60EuyL4U0-vy3tgCMURjbo8ClM6lwVBeOgTyWehd_pQM8BLWrY_AdkDfTd_vD04tW3zNDLx5v4byRVOAaPpts3T4BqLZJwQdzLHtscO9qE-WsErPm2xDAv6mDUgqRr64C1y5Fs0Bjpsv56JBNtqP2DC8N8Zb2Ehm4dDt2kUeML3J8gitIhZK8ythBPqYbBfG9ZLzFlvjtZG_eDd',
+    status: 'Active',
+  },
+];
+
+export function subscribeToTeam(onUpdate, onError) {
+  const col = collection(db, 'team');
+  const q = query(col, orderBy('createdAt', 'desc'));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      if (snapshot.empty) {
+        onUpdate(DEFAULT_TEAM.map((m, i) => ({ id: `default-${i}`, ...m })));
+      } else {
+        onUpdate(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+      }
+    },
+    (err) => {
+      if (onError) onError(err);
+      onUpdate(DEFAULT_TEAM.map((m, i) => ({ id: `default-${i}`, ...m })));
+    }
+  );
+}
+
+export async function addTeamMember(memberData) {
+  const col = collection(db, 'team');
+  const docRef = await addDoc(col, { ...memberData, createdAt: serverTimestamp() });
+  return docRef.id;
+}
+
+export async function updateTeamMember(id, data) {
+  const docRef = doc(db, 'team', id);
+  await updateDoc(docRef, { ...data, updatedAt: serverTimestamp() });
+}
+
+export async function deleteTeamMember(id) {
+  await deleteDoc(doc(db, 'team', id));
+}
